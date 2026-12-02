@@ -8,6 +8,7 @@
 import React, { useState } from "react";
 import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
+import MouPartnershipSection from "@/components/MouPartnershipSection";
 import AboutSection from "@/components/AboutSection";
 import CoursesSection from "@/components/CoursesSection";
 import CurriculumBenefitsSection from "@/components/CurriculumBenefitsSection";
@@ -48,6 +49,14 @@ export default function Home() {
             if (el) el.scrollIntoView({ behavior: "smooth" });
           }}
           selectedCourse={selectedCourse}
+        />
+
+        {/* 1b. COWRIN x Presidency University MoU Partnership Section */}
+        <MouPartnershipSection
+          onLearnMore={() => {
+            const el = document.getElementById("about");
+            if (el) el.scrollIntoView({ behavior: "smooth" });
+          }}
         />
 
         {/* 2. About COWRIN (WHITE BACKGROUND Section, 1 Primary CTA) */}

@@ -34,7 +34,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://www.cowrin.com"),
   title: "Healthcare Revenue Operations Mastery | COWRIN Learning",
   description:
-    "Build your foundation in Healthcare Billing, Insurance & Revenue Operations. Learn hospital billing workflows, insurance claims coordination, and RCM through one structured pathway with COWRIN.",
+    "Build your career in Healthcare Billing, Insurance & Revenue Operations. Learn hospital billing workflows, insurance claims coordination, and RCM through one structured pathway with COWRIN.",
   keywords: [
     "COWRIN",
     "Healthcare Revenue Operations",

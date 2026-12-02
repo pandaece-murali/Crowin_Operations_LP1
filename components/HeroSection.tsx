@@ -71,7 +71,7 @@ export default function HeroSection({
             {/* Main Title */}
             <div className="space-y-4">
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.08] text-white">
-                Build Your Foundation in{" "}
+                Build Your Career in{" "}
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FF8A00] via-[#FFA834] to-[#FF8A00]">
                   Healthcare Billing, Insurance
                 </span>{" "}

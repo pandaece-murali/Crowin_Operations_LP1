@@ -45,19 +45,21 @@ export default function MouPartnershipSection({
                 {/* Highlight glow behind university logo */}
                 <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,138,0,0.14)_0%,transparent_70%)] pointer-events-none" />
 
-                <div className="relative z-10 flex items-center gap-3">
+                {/* Highlighted & Enlarged COWRIN Logo */}
+                <div className="relative z-10 w-full max-w-[340px] h-24 sm:h-28 flex items-center justify-center overflow-hidden rounded-xl bg-white/[0.03] border border-white/10 px-6 py-4">
                   <Image
                     src="/images/cowrin-logo.webp"
                     alt="COWRIN"
-                    width={130}
-                    height={36}
+                    width={260}
+                    height={72}
                     style={{ width: "auto", height: "auto" }}
-                    className="max-h-8 object-contain brightness-110"
+                    className="max-h-14 sm:max-h-16 w-auto object-contain brightness-110 drop-shadow-[0_0_18px_rgba(255,138,0,0.25)]"
                   />
-                  <span className="text-lg font-black text-[#FF8A00] select-none">
-                    ×
-                  </span>
                 </div>
+
+                <span className="relative z-10 text-2xl font-black text-[#FF8A00] select-none leading-none">
+                  ×
+                </span>
 
                 {/* Highlighted & Enlarged Presidency University Logo */}
                 <div className="relative z-10 w-full max-w-[340px] h-28 sm:h-32 flex items-center justify-center overflow-hidden rounded-xl bg-white/[0.03] border border-white/10 px-4">

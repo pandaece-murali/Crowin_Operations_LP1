@@ -28,7 +28,7 @@ const navItems = [
   ["About", "eligibility"],
   ["Courses", "courses"],
   ["Curriculum", "rcm"],
-  ["Fees", "fees"],
+  ["Career Roles", "roles"],
   ["Reviews", "reviews"],
   ["FAQs", "faqs"],
 ] as const;
@@ -95,6 +95,7 @@ export default function AcademyPage() {
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
   const [coursesRevealed, setCoursesRevealed] = useState(false);
+  const [reviewsPaused, setReviewsPaused] = useState(false);
   const coursesRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -224,15 +225,22 @@ export default function AcademyPage() {
           <div className="relative mx-auto grid max-w-[1200px] items-center gap-12 px-6 lg:grid-cols-[55%_45%]">
             <div>
               <p className="mb-5 text-[11px] font-semibold uppercase tracking-[1.2px] text-[#31C3B7] sm:text-[12px] md:text-sm md:tracking-[1.5px]">Paid Certification Program · In Academic MoU with Presidency University</p>
+              <div className="mb-5 inline-flex items-center gap-3 rounded-xl border border-white/15 bg-white/5 px-3 py-2">
+                <Image src="/images/presidency-university-logo.png" alt="Presidency University" width={160} height={160} className="h-14 w-40 object-cover object-center" />
+                <span className="text-xs font-semibold text-[#CBD5E1] sm:text-sm">Academic MoU Partner</span>
+              </div>
               <h1 className="max-w-[720px] text-left text-[26px] font-extrabold leading-[1.1] tracking-tight text-balance text-white sm:text-[34px] md:text-[54px]">
-                Explore <span className="bg-gradient-to-r from-[#F59E0B] to-[#FFD166] bg-clip-text text-transparent">COWRIN&apos;s</span> <span className="text-[#31C3B7]">Healthcare Revenue Operations</span> Programs
+                Explore <span className="bg-gradient-to-r from-[#F59E0B] to-[#FFD166] bg-clip-text text-transparent">COWRIN</span> <span className="text-[#31C3B7]">Healthcare Revenue Operations</span> Programs
               </h1>
               <p className="mt-6 max-w-[640px] text-lg leading-relaxed text-[#CBD5E1] md:text-[20px]">
                 A structured, paid certification pathway that trains commerce, science and arts graduates for back-office careers in hospitals, TPAs and RCM companies. No medical background required.
               </p>
+              <p className="mt-5 max-w-[640px] border-l-4 border-[#F59E0B] pl-4 text-xl font-extrabold leading-snug text-white md:text-2xl">
+                Become a Hospital Billing, Insurance Claims &amp; RCM Professional in <span className="text-[#31C3B7]">3 Months</span>
+              </p>
               <div className="mt-7 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:gap-3">
                 {["3 Focused Programs", "Certificates Included", "Fees from ₹21,000", "Complete Bundle ₹60,000", "Placement Assistance"].map((item, index) => (
-                  <span key={item} className={`academy-numerals flex min-h-11 items-center justify-center rounded-xl border px-2 py-2 text-center text-xs font-semibold leading-tight shadow-[inset_0_1px_0_rgba(255,255,255,.12)] sm:min-h-0 sm:rounded-full sm:px-3 sm:text-sm ${index === 4 ? "col-span-2 sm:col-span-1" : ""} ${index === 0 ? "border-[#31C3B7]/40 bg-[#31C3B7]/15 text-[#7CE8DE]" : index === 1 ? "border-[#60A5FA]/40 bg-[#60A5FA]/15 text-[#BFDBFE]" : index === 2 ? "border-[#A78BFA]/40 bg-[#A78BFA]/15 text-[#DDD6FE]" : index === 3 ? "border-[#F59E0B]/60 bg-[#F59E0B]/15 text-[#FFD166]" : "border-[#34D399]/40 bg-[#34D399]/15 text-[#A7F3D0]"}`}>✓ {item}</span>
+                  <span key={item} className={`academy-numerals flex min-h-11 items-center justify-center rounded-[10px] bg-[#F59E0B] px-3 py-2 text-center text-xs font-bold leading-tight text-[#0B1F3A] shadow-[0_4px_14px_rgba(245,158,11,.35)] transition hover:bg-[#FBBF24] sm:px-4 sm:text-sm ${index === 4 ? "col-span-2 sm:col-span-1" : ""}`}>✓ {item}</span>
                 ))}
               </div>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -323,6 +331,10 @@ export default function AcademyPage() {
         </section>
 
         <style>{`
+          .testimonial-track { width: max-content; animation: testimonial-scroll 42s linear infinite; }
+          .testimonial-track:hover, .testimonial-track:focus-within { animation-play-state: paused; }
+          @keyframes testimonial-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+          @media (prefers-reduced-motion: reduce) { .testimonial-track { animation: none; } }
           @media (max-width: 767px) {
             .courses-mask-item { clip-path: inset(0 0 100% 0 round 14px); opacity: .7; transition: clip-path 850ms cubic-bezier(.22,1,.36,1), opacity 500ms ease; }
             .courses-mask-item.is-visible { clip-path: inset(0 0 0 0 round 14px); opacity: 1; }
@@ -374,88 +386,123 @@ export default function AcademyPage() {
           </div>
         </section>
 
-        <section id="fees" className="scroll-mt-[96px] bg-white py-14 md:py-24">
+        <section id="roles" className="scroll-mt-[96px] bg-white py-14 md:py-24">
           <div className="mx-auto max-w-[1200px] px-6">
             <div className="rounded-2xl border border-[#B7E4DE] bg-gradient-to-br from-[#F0FDFA] to-[#E0F5F3] p-4 shadow-[0_8px_24px_rgba(14,159,148,.10)] md:rounded-none md:border-0 md:bg-transparent md:p-0 md:shadow-none">
-              <p className="inline-flex rounded-full border border-[#B7E4DE] bg-white px-3 py-1 text-xs font-bold uppercase tracking-[1.5px] text-[#0E766E] md:border-0 md:bg-transparent md:px-0 md:py-0">Transparent Pricing</p>
-              <h2 className="mt-3 text-[26px] font-extrabold tracking-tight text-balance text-[#0B1F3A] md:text-[40px]"><span className="rounded-lg bg-[#0E9F94]/10 px-2 py-1 text-[#0E766E] md:bg-transparent md:px-0 md:py-0">Program Fees</span> &amp; How to Join</h2>
+              <p className="inline-flex rounded-full border border-[#B7E4DE] bg-white px-3 py-1 text-xs font-bold uppercase tracking-[1.5px] text-[#0E766E] md:border-0 md:bg-transparent md:px-0 md:py-0">WHERE THIS TAKES YOU</p>
+              <h2 className="mt-3 text-[26px] font-extrabold tracking-tight text-balance text-[#0B1F3A] md:text-[40px]">The Roles You Can Apply For After Certification</h2>
             </div>
-            <div className="mt-8 grid gap-3 md:hidden">
-              {[
-                ...programs.map((program) => ({ title: program.title, fee: program.price, payment: "One-time payment" })),
-                { title: "Healthcare Revenue Operations Mastery Program", fee: "₹60,000", payment: "Bundle investment" },
-              ].map(({ title, fee, payment }) => (
-                <article key={title} className={`rounded-2xl border p-4 shadow-[0_4px_16px_rgba(14,159,148,.10)] ${title.includes("Mastery") ? "border-[#F59E0B] bg-gradient-to-br from-[#FFF7ED] to-[#FEF3C7]" : "border-[#B7E4DE] bg-gradient-to-br from-white to-[#F0FDFA]"}`}>
-                  <h3 className={`text-base font-bold leading-snug ${title.includes("Mastery") ? "text-[#92400E]" : "text-[#0B1F3A]"}`}>{title}</h3>
-                  <div className="mt-3 flex items-center justify-between gap-3 border-t border-[#D4EEE9] pt-3">
-                    <span className="text-sm text-[#64748B]">{payment}</span>
-                    <span className={`academy-numerals shrink-0 rounded-full px-3 py-1.5 text-base font-extrabold ${title.includes("Mastery") ? "bg-[#F59E0B] text-[#422006]" : "bg-[#DDF7F1] text-[#0B6F68]"}`}>{fee}</span>
-                  </div>
-                </article>
-              ))}
-            </div>
-            <div className="mt-8 hidden overflow-x-auto rounded-[16px] border border-[#E2E8F0] md:block">
-              <table className="academy-numerals w-full min-w-[650px] border-collapse text-left">
-                <thead className="bg-[#0B1F3A] text-white"><tr>{["Program", "Fee", "Payment"].map((h) => <th key={h} className="px-5 py-4 font-bold">{h}</th>)}</tr></thead>
+
+            <div className="mt-8 hidden overflow-hidden rounded-[16px] border border-[#E2E8F0] md:block">
+              <table className="academy-numerals w-full border-collapse text-left">
+                <thead className="bg-[#0B1F3A] text-white">
+                  <tr>
+                    <th className="px-5 py-4 text-sm font-bold">Role</th>
+                    <th className="px-5 py-4 text-sm font-bold">Where you work</th>
+                    <th className="px-5 py-4 text-sm font-bold">Typical entry range</th>
+                  </tr>
+                </thead>
                 <tbody>
                   {[
-                    ...programs.map((program) => [program.title, program.price, "One-time payment"]),
-                    ["Healthcare Revenue Operations Mastery Program", "₹60,000", "Bundle investment"],
-                  ].map((row) => (
-                    <tr key={row[0]} className={`border-t border-[#E2E8F0] ${row[0] === "Healthcare Revenue Operations Mastery Program" ? "bg-[#FFF7ED]" : "odd:bg-[#F8FAFC]"}`}>{row.map((cell, index) => <td key={cell} className={`px-5 py-4 ${row[0] === "Healthcare Revenue Operations Mastery Program" ? index === 0 ? "border-l-4 border-l-[#F59E0B] bg-[#FEF3C7] font-extrabold text-[#92400E]" : index === 1 ? "font-extrabold text-[#B45309]" : "font-medium text-[#78350F]" : index === 0 ? "border-l-4 border-l-[#0E9F94] bg-[#E0F5F3] font-bold text-[#0B1F3A]" : index === 1 ? "font-extrabold text-[#0E766E]" : "text-[#475569]"}`}>{cell}</td>)}</tr>
+                    ["Billing Executive", "Hospitals, clinic chains, day-care centres", "\u20B9 3.2-5.0 LPA"],
+                    ["Insurance / TPA Coordinator", "Hospital insurance desks, TPAs", "\u20B9 4.0-6.0 LPA"],
+                    ["AR / Denial Management Associate", "RCM companies, healthcare BPOs", "\u20B9 4.0-8.5 LPA"],
+                    ["Revenue Cycle Analyst", "Hospital groups, RCM firms", "\u20B9 4.0-9.5 LPA"],
+                    ["Medical Records & Billing Associate", "Multi-speciality hospitals", "\u20B9 3.2-5.0 LPA"],
+                  ].map(([role, workplace, salary], index) => (
+                    <tr key={role} className={`border-t border-[#E2E8F0] ${index % 2 === 0 ? "bg-white" : "bg-[#F8FAFC]"}`}>
+                      <td className="px-5 py-5 font-bold text-[#0B1F3A]">{role}</td>
+                      <td className="px-5 py-5 text-[#475569]">{workplace}</td>
+                      <td className="px-5 py-5"><span className="inline-flex whitespace-nowrap rounded-full border border-[#0E9F94]/30 bg-[#E0F5F3] px-3 py-1.5 text-sm font-extrabold text-[#0B6F68] shadow-sm">{salary}</span></td>
+                    </tr>
                   ))}
                 </tbody>
               </table>
             </div>
-            <p className="mt-4 text-base leading-relaxed text-[#64748B]">Certificates are included with the individual programs. The bundle includes all three programs; see COWRIN&apos;s course pages for curriculum and current details.</p>
-            <div className="mt-10">
-              <div className="mb-5 flex flex-wrap items-center gap-3">
-                <h3 className="text-lg font-bold text-[#0B1F3A] md:text-xl">Your enrolment journey</h3>
-                <span className="rounded-full bg-[#E0F5F3] px-3 py-1 text-xs font-semibold text-[#0E9F94]">4 simple steps</span>
-              </div>
-              <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                {[
-                  { title: "Submit your enquiry", description: "Takes under 60 seconds.", icon: ClipboardCheck },
-                  { title: "Counselling call", description: "Eligibility and fit check within 24 hours.", icon: Phone },
-                  { title: "Confirm your seat", description: "Complete enrolment and fee payment.", icon: Check },
-                  { title: "Batch onboarding", description: "Receive your schedule, login and study material.", icon: GraduationCap },
-                ].map(({ title, description, icon: StepIcon }, index) => (
-                  <li key={title} className="rounded-[16px] border border-[#DCE7F0] border-t-4 border-t-[#0E9F94] bg-[#F8FAFC] p-5 shadow-[0_4px_20px_rgba(11,31,58,.06)]">
-                    <div className="flex items-center justify-between">
-                      <span className="academy-numerals text-3xl font-extrabold tracking-tight text-[#0E9F94]">0{index + 1}</span>
-                      <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#E0F5F3] text-[#0E9F94]">
-                        <StepIcon aria-hidden="true" className="h-5 w-5" />
-                      </span>
-                    </div>
-                    <h4 className="mt-5 text-base font-bold leading-snug text-[#0B1F3A] md:text-lg">{title}</h4>
-                    <p className="mt-2 text-sm leading-relaxed text-[#64748B]">{description}</p>
-                  </li>
-                ))}
-              </ol>
-            </div>
-          </div>
-        </section>
 
-        <section id="reviews" className="scroll-mt-[96px] bg-[#F8FAFC] py-14 md:py-24">
-          <div className="mx-auto max-w-[1200px] px-6">
-            <p className="text-sm font-semibold uppercase tracking-[1.5px] text-[#0E9F94]">Learner Success Stories</p>
-            <h2 className="mt-3 text-[26px] font-extrabold tracking-tight text-balance text-[#0B1F3A] md:text-[40px]">From Confused Graduate to <span className="text-[#0E9F94]">Healthcare Operations Professional</span></h2>
-            <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-8 grid gap-3 md:hidden">
               {[
-                ["Ananya Sharma", "Trainee Billing Executive", "Bengaluru", "B.Com Graduate"],
-                ["Vikramaditya Sengupta", "RCM Associate", "Kolkata", "Career Switcher"],
-                ["Karthik Iyer", "Insurance Verification Analyst", "Mumbai", "Health Insurance Specialist"],
-              ].map(([name, role, city, course]) => (
-                <article key={name} className="rounded-[16px] border border-[#E2E8F0] bg-white p-6">
-                  <div className="flex items-center gap-4"><div className="flex h-14 w-14 items-center justify-center rounded-full bg-[#E0F5F3] text-lg font-bold text-[#0E9F94]">{name.split(" ").map((part) => part[0]).join("")}</div><div><h3 className="font-bold text-[#0B1F3A]">{name}</h3><p className="text-sm text-[#64748B]">{role} · {city}</p></div></div>
-                  <p className="mt-5 text-base leading-relaxed">“The structured process training helped me understand how hospital operations work and where I could contribute from my first role.”</p>
-                  <p className="mt-4 text-sm font-semibold text-[#0E9F94]">{course}</p>
+                ["Billing Executive", "Hospitals, clinic chains, day-care centres", "\u20B9 3.2-5.0 LPA"],
+                ["Insurance / TPA Coordinator", "Hospital insurance desks, TPAs", "\u20B9 4.0-6.0 LPA"],
+                ["AR / Denial Management Associate", "RCM companies, healthcare BPOs", "\u20B9 4.0-8.5 LPA"],
+                ["Revenue Cycle Analyst", "Hospital groups, RCM firms", "\u20B9 4.0-9.5 LPA"],
+                ["Medical Records & Billing Associate", "Multi-speciality hospitals", "\u20B9 3.2-5.0 LPA"],
+              ].map(([role, workplace, salary]) => (
+                <article key={role} className="rounded-2xl border border-[#B7E4DE] bg-gradient-to-br from-white to-[#F0FDFA] p-4 shadow-[0_4px_16px_rgba(14,159,148,.10)]">
+                  <h3 className="font-bold leading-snug text-[#0B1F3A]">{role}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-[#64748B]">{workplace}</p>
+                  <span className="mt-3 inline-flex rounded-full border border-[#0E9F94]/30 bg-[#E0F5F3] px-3 py-1.5 text-sm font-extrabold text-[#0B6F68]">{salary}</span>
                 </article>
               ))}
             </div>
+
+            <p className="mt-5 text-[13px] leading-relaxed text-[#64748B]">Salary ranges are indicative market data compiled from publicly available job listings. They are not a placement guarantee. Career outcomes depend on individual skills, qualifications, interview performance and employer requirements.</p>
           </div>
         </section>
+        <section className="bg-white py-14 md:py-20">
+          <div className="mx-auto max-w-[1200px] px-6">
+            <div className="mb-8 flex flex-wrap items-center gap-3">
+              <h2 className="text-[24px] font-extrabold tracking-tight text-[#0B1F3A] md:text-[30px]">Your enrolment journey</h2>
+              <span className="rounded-full bg-[#E0F5F3] px-4 py-2 text-sm font-bold text-[#0E9F94]">4 simple steps</span>
+            </div>
+            <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {[
+                { title: "Submit your enquiry", description: "Takes under 60 seconds.", icon: ClipboardCheck },
+                { title: "Counselling call", description: "Eligibility and fit check within 24 hours.", icon: Phone },
+                { title: "Confirm your seat", description: "Complete enrolment and fee payment.", icon: Check },
+                { title: "Batch onboarding", description: "Receive your schedule, login and study material.", icon: GraduationCap },
+              ].map(({ title, description, icon: StepIcon }, index) => (
+                <li key={title} className="rounded-[20px] border border-[#DCE7F0] border-t-[5px] border-t-[#0E9F94] bg-[#F8FAFC] p-6 shadow-[0_8px_24px_rgba(11,31,58,.06)] md:p-7">
+                  <div className="flex items-center justify-between">
+                    <span className="academy-numerals text-[40px] font-extrabold leading-none tracking-tight text-[#0E9F94]">0{index + 1}</span>
+                    <span className="flex h-16 w-16 items-center justify-center rounded-full bg-[#E0F5F3] text-[#0E9F94]">
+                      <StepIcon aria-hidden="true" className="h-7 w-7" />
+                    </span>
+                  </div>
+                  <h3 className="mt-8 text-xl font-extrabold leading-snug text-[#0B1F3A]">{title}</h3>
+                  <p className="mt-3 text-base leading-relaxed text-[#64748B]">{description}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+        <section id="reviews" className="scroll-mt-[96px] overflow-hidden bg-[#F8FAFC] py-14 md:py-24">
+          <div className="mx-auto max-w-[1200px] px-6">
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <p className="text-sm font-semibold uppercase tracking-[1.5px] text-[#0E9F94]">Learner Success Stories</p>
+                <h2 className="mt-3 text-[26px] font-extrabold tracking-tight text-balance text-[#0B1F3A] md:text-[40px]">From Confused Graduate to <span className="text-[#0E9F94]">Healthcare Operations Professional</span></h2>
+              </div>
+              <button type="button" onClick={() => setReviewsPaused((paused) => !paused)} aria-pressed={reviewsPaused} className="rounded-full border border-[#B7E4DE] bg-white px-4 py-2 text-sm font-semibold text-[#0B1F3A] hover:bg-[#E0F5F3] focus:outline-none focus:ring-2 focus:ring-[#0E9F94]">{reviewsPaused ? "Resume stories" : "Pause stories"}</button>
+            </div>
 
+            <div className="relative mt-10 overflow-hidden">
+              <div className="testimonial-track flex" style={{ animationPlayState: reviewsPaused ? "paused" : "running" }}>
+                {[0, 1].map((copy) => (
+                  <div key={copy} className="flex shrink-0 gap-5 pr-5" aria-hidden={copy === 1}>
+                    {[
+                      { name: "Ananya Sharma", role: "Trainee Billing Executive", city: "Bengaluru", course: "B.Com Graduate", quote: "The structured process training helped me understand how hospital operations work and where I could contribute from my first role." },
+                      { name: "Vikramaditya Sengupta", role: "RCM Associate", city: "Kolkata", course: "Career Switcher", quote: "The structured process training helped me understand how hospital operations work and where I could contribute from my first role." },
+                      { name: "Karthik Iyer", role: "Insurance Verification Analyst", city: "Mumbai", course: "Health Insurance Specialist", quote: "The structured process training helped me understand how hospital operations work and where I could contribute from my first role." },
+                      { name: "Learner Story 04", role: "Hospital Billing Program", city: "Add learner city", course: "Sample slot - replace with verified testimonial", quote: "Add a verified learner quote here." },
+                      { name: "Learner Story 05", role: "Health Insurance Program", city: "Add learner city", course: "Sample slot - replace with verified testimonial", quote: "Add a verified learner quote here." },
+                      { name: "Learner Story 06", role: "Revenue Cycle Management Program", city: "Add learner city", course: "Sample slot - replace with verified testimonial", quote: "Add a verified learner quote here." },
+                    ].map(({ name, role, city, course, quote }) => (
+                      <article key={name} className="w-[min(82vw,360px)] shrink-0 rounded-[16px] border border-[#E2E8F0] bg-white p-6 shadow-[0_4px_20px_rgba(11,31,58,.05)]">
+                        <div className="flex items-center gap-4">
+                          <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-[#E0F5F3] text-lg font-bold text-[#0E9F94]">{name.split(" ").map((part) => part[0]).join("")}</div>
+                          <div className="min-w-0"><h3 className="font-bold text-[#0B1F3A]">{name}</h3><p className="text-sm text-[#64748B]">{role} · {city}</p></div>
+                        </div>
+                        <p className="mt-5 min-h-20 text-base leading-relaxed text-[#334155]">&ldquo;{quote}&rdquo;</p>
+                        <p className="mt-4 text-sm font-semibold text-[#0E9F94]">{course}</p>
+                      </article>
+                    ))}
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
         <section id="enquiry-form" className="scroll-mt-[96px] bg-[#0B1F3A] py-14 md:py-24">
           <div className="mx-auto max-w-[620px] px-6">
             <div className="rounded-[16px] bg-white p-6 shadow-2xl md:p-10">
@@ -534,7 +581,7 @@ export default function AcademyPage() {
             <p className="mt-4 text-lg leading-relaxed text-[#CBD5E1]">The Hospital Billing, Health Insurance and Revenue Cycle Management programs are available now.</p>
             <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
               <button onClick={() => scrollTo("enquiry-form")} className="rounded-[10px] bg-[#F59E0B] px-8 py-4 font-bold text-[#0B1F3A]">Check Eligibility & Fees <ArrowRight className="inline h-5 w-5" /></button>
-              <a href="https://wa.me/917075846102" className="rounded-[10px] bg-[#25D366] px-8 py-4 font-bold text-white">Chat With Us on WhatsApp</a>
+              <a href="https://wa.me/917075734157" className="rounded-[10px] bg-[#25D366] px-8 py-4 font-bold text-white">Chat With Us on WhatsApp</a>
             </div>
             <div className="mt-6 flex flex-wrap justify-center gap-3 text-sm text-[#CBD5E1]">{["3 Certifications", "Any Graduate Stream", "Live + Recorded", "Academic MoU Partner"].map((item) => <span key={item}>✓ {item}</span>)}</div>
           </div>
@@ -549,9 +596,9 @@ export default function AcademyPage() {
           <div>
             <h3 className="text-sm font-bold text-white">Contact</h3>
             <div className="mt-4 space-y-2 text-sm">
-              <p>Admissions: <a href="tel:+917075846102" className="text-white hover:text-[#31C3B7]">+91 70758 46102</a></p>
+              <p>Admissions: <a href="tel:+917075734157" className="text-white hover:text-[#31C3B7]">+91 70757 34157</a></p>
               <p>Email: <a href="mailto:hello@cowrin.com" className="break-all text-white hover:text-[#31C3B7]">hello@cowrin.com</a></p>
-              <p>WhatsApp: <a href="https://wa.me/917075846102" className="text-white hover:text-[#31C3B7]">Chat with our team</a></p>
+              <p>WhatsApp: <a href="https://wa.me/917075734157" className="text-white hover:text-[#31C3B7]">Chat with our team</a></p>
               <p>Office: K/33, Ram Purshotham Villa, 8-2-268, Rd. No. 2, Sagar Society, Srinagar Colony, Banjara Hills, Hyderabad, Telangana 500034</p>
               <p>Counselling: 9 AM–6 PM IST</p>
             </div>

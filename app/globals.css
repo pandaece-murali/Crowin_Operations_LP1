@@ -39,6 +39,24 @@ h1, h2, h3, h4, h5, h6, .font-heading {
   letter-spacing: -0.02em;
 }
 
+.academy-page {
+  font-family: var(--font-inter), -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+.academy-page h1,
+.academy-page h2,
+.academy-page h3,
+.academy-page h4,
+.academy-page h5,
+.academy-page h6 {
+  font-family: var(--font-plus-jakarta), -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+.academy-page .academy-numerals {
+  font-family: var(--font-inter), -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
 /* Custom Brand Utilities */
 .text-cowrin {
   color: #FF8A00;

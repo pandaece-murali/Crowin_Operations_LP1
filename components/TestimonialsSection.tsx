@@ -133,9 +133,6 @@ export default function TestimonialsSection() {
               width: max-content;
               animation: cowrinMarquee 42s linear infinite;
             }
-            .cowrin-marquee-track:hover {
-              animation-play-state: paused !important;
-            }
           `,
         }}
       />

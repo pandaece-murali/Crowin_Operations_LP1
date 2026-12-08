@@ -30,49 +30,46 @@ const programs = [
   {
     number: "01",
     tag: "CORE FOUNDATION",
-    title: "Hospital Billing Learning System",
-    promise: "Learn exactly how a hospital converts patient care into an accurate bill.",
+    title: "Hospital Billing Learning System Program",
+    promise: "Learn hospital billing workflows from patient registration through payment posting and collections.",
     bullets: [
-      "Patient registration, OPD/IPD workflows and tariff structures",
-      "Pharmacy, diagnostics, surgical package and itemised billing",
-      "Discharge clearance, collections and billing audit basics",
+      "Understand hospital billing workflows with clarity",
+      "Build confidence in healthcare operations processes",
+      "Enhance professional skills for career growth",
     ],
-    duration: "[XX] weeks",
-    modules: "[XX] modules",
-    certificate: "Certified Hospital Billing Associate",
+    features: ["Certificate Included", "Self-Paced Learning", "Career-Focused Skills"],
+    price: "₹21,000",
   },
   {
     number: "02",
     tag: "HIGH-DEMAND SKILL",
-    title: "Health Insurance Specialist",
-    promise: "Learn how hospitals get insurers and TPAs to approve and pay claims.",
+    title: "Health Insurance Specialist Program",
+    promise: "Learn the workflows connecting patients, hospitals, insurers and third-party administrators.",
     bullets: [
-      "Policy verification, coverage checks and pre-authorisation",
-      "Cashless approvals versus reimbursement claim flows",
-      "TPA coordination, portals, exclusions and query handling",
+      "Understand cashless and reimbursement claim workflows",
+      "Build practical knowledge of TPA and insurance operations",
+      "Develop healthcare insurance coordination skills",
     ],
-    duration: "[XX] weeks",
-    modules: "[XX] modules",
-    certificate: "Certified Health Insurance & TPA Coordinator",
+    features: ["Certificate Included", "TPA Workflow Training", "Job-Ready Knowledge"],
+    price: "₹24,000",
   },
   {
     number: "03",
     tag: "END-TO-END RCM",
-    title: "Revenue Cycle Management Mastery",
-    promise: "Learn the complete revenue journey — from registration to final rupee collected.",
+    title: "Revenue Cycle Management Program",
+    promise: "Understand the healthcare revenue process from patient access through payment realization.",
     bullets: [
-      "Full revenue cycle workflow and KPI structure",
-      "Claim denials, resubmission and accounts receivable ageing",
-      "Revenue analytics, reporting and process optimisation",
+      "Understand the broader healthcare revenue process",
+      "See how operations support financial performance",
+      "Strengthen knowledge for long-term career advancement",
     ],
-    duration: "[XX] weeks",
-    modules: "[XX] modules",
-    certificate: "Certified Revenue Cycle Management Professional",
+    features: ["Certificate Included", "Revenue Workflow Skills", "Professional Growth"],
+    price: "₹30,000",
   },
 ];
 
 const faqs = [
-  ["What are the course fees?", "Fees range from ₹[XX,XXX] for a single program to ₹[XX,XXX] for the complete three-course bundle. EMI options are available. The full fee structure is shared on your counselling call."],
+  ["What are the course fees?", "The one-time individual program fees are ₹21,000 for Hospital Billing, ₹24,000 for Health Insurance Specialist, and ₹30,000 for Revenue Cycle Management. The complete three-program bundle investment is ₹60,000."],
   ["Is this course free?", "No. COWRIN programs are paid certification programs. Enrolled learners receive the Medical Terminology & Human Anatomy module as a bonus."],
   ["Do I need a medical background?", "No. The programs are built for commerce, arts, management and general science graduates. They teach healthcare business operations, not clinical practice."],
   ["What is the eligibility?", "The programs are designed for graduates and final-year students from any stream. Working professionals planning a healthcare operations switch are also welcome."],
@@ -191,13 +188,13 @@ export default function AcademyPage() {
             <div>
               <p className="mb-5 text-xs font-semibold uppercase tracking-[1.5px] text-[#31C3B7]">Paid Certification Program · In Academic MoU with Presidency University</p>
               <h1 className="max-w-[680px] text-[32px] font-extrabold leading-[1.15] text-white md:text-[52px]">
-                Become a Hospital Billing, Insurance Claims & RCM Professional in [XX] Weeks
+                Explore COWRIN&apos;s Healthcare Revenue Operations Programs
               </h1>
               <p className="mt-6 max-w-[640px] text-[17px] leading-[1.55] text-[#CBD5E1] md:text-[20px]">
                 A structured, paid certification pathway that trains commerce, science and arts graduates for back-office careers in hospitals, TPAs and RCM companies. No medical background required.
               </p>
               <div className="mt-7 flex flex-wrap gap-3">
-                {["[XX] Weeks", "3 Industry Certifications", "Live + Recorded Classes", "Fees from ₹[XX,XXX]"].map((item) => (
+                {["3 Focused Programs", "Certificates Included", "Fees from ₹21,000", "Complete Bundle ₹60,000"].map((item) => (
                   <span key={item} className="rounded-full border border-white/20 bg-white/10 px-3 py-2 text-[13px] text-white">✓ {item}</span>
                 ))}
               </div>
@@ -209,7 +206,7 @@ export default function AcademyPage() {
                   View Programs
                 </button>
               </div>
-              <p className="mt-5 text-[13px] text-[#94A3B8]">[XXX]+ learners trained · Academic MoU with Presidency University · Certificate on completion</p>
+              <p className="mt-5 text-[13px] text-[#94A3B8]">Programs available now · Certificates included · Complete bundle available</p>
             </div>
             <div className="overflow-hidden rounded-[16px] border border-white/10 bg-[#13335C] shadow-2xl">
               <div className="relative aspect-video">
@@ -231,7 +228,7 @@ export default function AcademyPage() {
               <article className="overflow-hidden rounded-[16px] border-[3px] border-[#15803D] bg-white shadow-[0_4px_20px_rgba(21,128,61,.16)]">
                 <h3 className="flex items-center gap-2 bg-[#16A34A] px-6 py-4 text-lg font-bold text-white"><Check className="h-5 w-5" /> THIS PROGRAM IS FOR YOU IF</h3>
                 <ul className="space-y-4 p-6">
-                  {["You are a graduate or final-year student from any stream — commerce, science, arts or management", "You want a back-office career in hospitals, TPAs, insurance desks or RCM companies", "You can commit [XX] hours per week for [XX] weeks", "You are ready to invest in a paid certification program", "You want practical process training, not academic theory"].map((item) => (
+                  {["You are a graduate or final-year student from any stream — commerce, science, arts or management", "You want a back-office career in hospitals, TPAs, insurance desks or RCM companies", "You are interested in practical healthcare operations skills", "You are ready to invest in a paid certification program", "You want practical process training, not academic theory"].map((item) => (
                     <li key={item} className="flex gap-3"><Check className="mt-1 h-5 w-5 shrink-0 text-[#15803D]" /><span>{item}</span></li>
                   ))}
                 </ul>
@@ -251,7 +248,7 @@ export default function AcademyPage() {
         <section id="rcm" className="bg-white py-14 md:py-24">
           <div className="mx-auto max-w-[1200px] px-6">
             <p className="text-xs font-semibold uppercase tracking-[1.5px] text-[#0E9F94]">Behind the Scenes of Every Hospital</p>
-            <h2 className="mt-3 text-[26px] font-bold text-[#0B1F3A] md:text-[36px]">The ₹[XX] Crore Function Most Graduates Have Never Heard Of</h2>
+            <h2 className="mt-3 text-[26px] font-bold text-[#0B1F3A] md:text-[36px]">Healthcare Revenue Operations: From Patient Access to Payment</h2>
             <p className="mt-4 max-w-[850px] text-[17px] leading-[1.65]">Every hospital visit creates a bill, an insurance claim and a payment that someone has to chase. The teams who manage this keep hospitals financially stable. This function is called Revenue Cycle Management — and India's hospitals, TPAs and RCM firms hire for it continuously.</p>
             <div className="mt-8 grid overflow-hidden rounded-[16px] border border-[#E2E8F0] bg-white md:grid-cols-[55%_45%]">
               <div className="relative min-h-[260px]">
@@ -308,9 +305,8 @@ export default function AcademyPage() {
                     {program.bullets.map((bullet) => <li key={bullet} className="flex gap-2"><Check className="mt-1 h-4 w-4 shrink-0 text-[#0E9F94]" />{bullet}</li>)}
                   </ul>
                   <div className="mt-5 border-t border-[#E2E8F0] pt-5 text-[13px] text-[#64748B]">
-                    <p>{program.duration} · {program.modules} · Live + recorded</p>
-                    <p className="mt-2 font-semibold text-[#334155]">Certificate: {program.certificate}</p>
-                    <p className="mt-3 text-lg font-bold text-[#0B1F3A]">₹[XX,XXX]</p>
+                    <p>{program.features.join(" · ")}</p>
+                    <p className="mt-3 text-lg font-bold text-[#0B1F3A]">{program.price} <span className="text-sm font-normal text-[#64748B]">One-time payment</span></p>
                   </div>
                   <button onClick={() => chooseProgram(program.title)} className="mt-5 min-h-12 rounded-[10px] bg-[#F59E0B] px-5 py-3 text-[15px] font-bold text-[#0B1F3A]">
                     Get Fees & Syllabus
@@ -323,11 +319,11 @@ export default function AcademyPage() {
                 <span className="inline-block rounded-full bg-[#F59E0B] px-3 py-1 text-xs font-bold text-[#0B1F3A]">MOST ENROLLED</span>
                 <h3 className="mt-4 text-[22px] font-bold text-[#0B1F3A]">Healthcare Revenue Operations Mastery — Complete 3-in-1 Pathway</h3>
                 <p className="mt-2">All three certifications, taken in sequence, so you understand how billing, insurance and revenue management connect.</p>
-                <p className="mt-4 text-sm">✓ All 3 certifications · ✓ [XX] total weeks · ✓ Bonus: Medical Terminology & Human Anatomy · ✓ Priority doubt-clearing support</p>
+                <p className="mt-4 text-sm">✓ All three programs · ✓ 3 certification programs · ✓ Healthcare revenue operations focus · ✓ Industry-focused curriculum</p>
               </div>
               <div className="md:min-w-[220px] md:text-right">
-                <p className="text-2xl font-bold text-[#0B1F3A]">₹[XX,XXX]</p>
-                <p className="mt-1 text-sm text-[#64748B]">EMI from ₹[X,XXX]/month · Save ₹[X,XXX]</p>
+                <p className="text-2xl font-bold text-[#0B1F3A]">₹60,000</p>
+                <p className="mt-1 text-sm text-[#64748B]">Complete bundle investment</p>
                 <button onClick={() => chooseProgram("Complete 3-in-1 Bundle")} className="mt-4 min-h-12 w-full rounded-[10px] bg-[#F59E0B] px-6 py-3 font-bold text-[#0B1F3A]">Enquire About the Bundle</button>
               </div>
             </article>
@@ -340,15 +336,18 @@ export default function AcademyPage() {
             <h2 className="mt-3 text-[26px] font-bold text-[#0B1F3A] md:text-[36px]">Program Fees & How to Join</h2>
             <div className="mt-8 overflow-x-auto rounded-[16px] border border-[#E2E8F0]">
               <table className="w-full min-w-[650px] border-collapse text-left">
-                <thead className="bg-[#0B1F3A] text-white"><tr>{["Program", "Duration", "Fee", "EMI option"].map((h) => <th key={h} className="px-5 py-4">{h}</th>)}</tr></thead>
+                <thead className="bg-[#0B1F3A] text-white"><tr>{["Program", "Fee", "Payment"].map((h) => <th key={h} className="px-5 py-4">{h}</th>)}</tr></thead>
                 <tbody>
-                  {[["Hospital Billing Learning System", "[XX] weeks", "₹[XX,XXX]", "₹[X,XXX]/mo"], ["Health Insurance Specialist", "[XX] weeks", "₹[XX,XXX]", "₹[X,XXX]/mo"], ["Revenue Cycle Management Mastery", "[XX] weeks", "₹[XX,XXX]", "₹[X,XXX]/mo"], ["Complete 3-in-1 Bundle", "[XX] weeks", "₹[XX,XXX]", "₹[X,XXX]/mo"]].map((row) => (
+                  {[
+                    ...programs.map((program) => [program.title, program.price, "One-time payment"]),
+                    ["Healthcare Revenue Operations Mastery Program", "₹60,000", "Bundle investment"],
+                  ].map((row) => (
                     <tr key={row[0]} className="border-t border-[#E2E8F0] odd:bg-[#F8FAFC]">{row.map((cell) => <td key={cell} className="px-5 py-4">{cell}</td>)}</tr>
                   ))}
                 </tbody>
               </table>
             </div>
-            <p className="mt-4 text-sm text-[#64748B]">All fees include study material, certification and the bonus Medical Terminology & Human Anatomy module.</p>
+            <p className="mt-4 text-sm text-[#64748B]">Certificates are included with the individual programs. The bundle includes all three programs; see COWRIN&apos;s course pages for curriculum and current details.</p>
             <div className="mt-10 grid gap-4 md:grid-cols-4">
               {["Submit your enquiry — takes under 60 seconds", "Counselling call — eligibility and fit check within 24 hours", "Confirm your seat — complete enrolment and fee payment", "Batch onboarding — receive schedule, login and study material"].map((step, index) => (
                 <article key={step} className="rounded-[16px] border border-[#E2E8F0] p-5"><span className="text-sm font-bold text-[#0E9F94]">0{index + 1}</span><p className="mt-2 font-semibold text-[#0B1F3A]">{step}</p></article>
@@ -380,7 +379,7 @@ export default function AcademyPage() {
         <section id="enquiry-form" className="bg-[#0B1F3A] py-14 md:py-24">
           <div className="mx-auto max-w-[620px] px-6">
             <div className="rounded-[16px] bg-white p-6 shadow-2xl md:p-10">
-              <p className="text-xs font-semibold uppercase tracking-[1.5px] text-[#0E9F94]">Admissions Open · Next Batch [DATE]</p>
+              <p className="text-xs font-semibold uppercase tracking-[1.5px] text-[#0E9F94]">Programs Available Now</p>
               <h2 className="mt-3 text-[30px] font-bold leading-[1.2] text-[#0B1F3A]">Check Your Eligibility & Get the Fee Structure</h2>
               <p className="mt-3 text-[15px] text-[#64748B]">Tell us a little about yourself and our academic counsellor will call you within 24 hours with the fee structure, batch dates and the right program for your background.</p>
               {error && <div className="mt-5 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700" role="alert">{error}</div>}
@@ -445,7 +444,7 @@ export default function AcademyPage() {
         <section className="bg-[linear-gradient(135deg,#0B1F3A,#13335C)] py-16 text-center">
           <div className="mx-auto max-w-[800px] px-6">
             <h2 className="text-[30px] font-bold text-white md:text-[36px]">Ready to Build a Career in Healthcare Operations?</h2>
-            <p className="mt-4 text-[#CBD5E1]">Next batch starts [DATE]. Seats are limited and allocated after a counselling call.</p>
+            <p className="mt-4 text-[#CBD5E1]">The Hospital Billing, Health Insurance and Revenue Cycle Management programs are available now.</p>
             <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
               <button onClick={() => scrollTo("enquiry-form")} className="rounded-[10px] bg-[#F59E0B] px-8 py-4 font-bold text-[#0B1F3A]">Check Eligibility & Fees <ArrowRight className="inline h-5 w-5" /></button>
               <a href="https://wa.me/917075846102" className="rounded-[10px] bg-[#25D366] px-8 py-4 font-bold text-white">Chat With Us on WhatsApp</a>
@@ -476,7 +475,7 @@ export default function AcademyPage() {
 
       {stickyVisible && (
         <div className="fixed inset-x-0 bottom-0 z-50 flex h-16 items-center justify-between border-t border-[#E2E8F0] bg-white px-4 shadow-[0_-4px_20px_rgba(11,31,58,.12)] sm:hidden">
-          <div className="text-[13px] font-semibold text-[#0B1F3A]"><p>Next batch [DATE]</p><p className="text-[#64748B]">Limited seats</p></div>
+          <div className="text-[13px] font-semibold text-[#0B1F3A]"><p>Fees from ₹21,000</p><p className="text-[#64748B]">Bundle ₹60,000</p></div>
           <button onClick={() => scrollTo("enquiry-form")} className="rounded-[10px] bg-[#F59E0B] px-5 py-3 text-sm font-bold text-[#0B1F3A]">Check Fees</button>
         </div>
       )}

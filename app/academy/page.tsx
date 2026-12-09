@@ -551,7 +551,7 @@ export default function AcademyPage() {
                 <label className="block text-sm font-semibold text-[#334155]">Any Questions?
                   <textarea name="questions" maxLength={300} rows={3} className="mt-2 w-full rounded-[8px] border border-[#CBD5E1] px-4 py-3 outline-none focus:border-[#0E9F94]" />
                 </label>
-                <button type="submit" disabled={!feeAcknowledged || submitting} className="min-h-12 w-full rounded-[10px] bg-[#F59E0B] px-6 py-4 text-[17px] font-bold text-[#0B1F3A] shadow-[0_4px_14px_rgba(245,158,11,.35)] disabled:cursor-not-allowed disabled:opacity-50">
+                <button type="submit" disabled={!feeAcknowledged || submitting} className="min-h-12 w-full rounded-[10px] bg-[#F59E0B] px-6 py-4 text-[17px] font-bold text-[#0B1F3A] shadow-[0_4px_14px_rgba(245,158,11,.35)] disabled:cursor-default disabled:opacity-50">
                   {submitting ? "Submitting..." : "Get Fee Structure & Book My Call"}
                 </button>
                 <p className="text-center text-[13px] text-[#64748B]">🔒 100% privacy. No spam. Your details are used only for academic counselling.</p>
